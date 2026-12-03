@@ -22,11 +22,12 @@ jobs:
         run: mkdir -p assets
 
       - name: Generate GitHub Stats
-        uses: readme-tools/github-readme-stats-action@v1
+        uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           options: username=${{ github.repository_owner }}&theme=default&show_icons=true&hide_border=true&hide_title=true
           path: assets/github-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate GitHub Streak
         uses: DenverCoder1/github-readme-streak-stats@v1
